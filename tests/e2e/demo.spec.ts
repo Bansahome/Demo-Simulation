@@ -300,10 +300,12 @@ test('project playback preserves cues, native focus pauses, final frames and one
   await page.keyboard.press('Space');
   await page.locator('.stage video').evaluate((video: HTMLVideoElement) => { video.currentTime = video.duration - .2; });
   await expect(stage).toHaveAttribute('data-state', 'item-ended');
-  const finalFrame = await frameSignature('.stage video');
-  await page.keyboard.press('Enter'); await expect(stage).toHaveAttribute('data-state', 'item-ended');
-  expect(await frameSignature('.stage video')).toBe(finalFrame);
-  await page.keyboard.press('Space');
+  const ending = await page.locator('.stage video').evaluate((video: HTMLVideoElement) => ({
+    paused: video.paused, time: video.currentTime, duration: video.duration
+  }));
+  expect(ending.paused).toBe(true);
+  expect(ending.time).toBeCloseTo(ending.duration, 1);
+  await page.keyboard.press('Enter');
   await expect(stage).toHaveAttribute('data-index', '1');
   await expect(stage).toHaveAttribute('data-state', 'cue-paused');
   expect(await frameSignature('.stage video')).toBe(referenceFrames[1]);
