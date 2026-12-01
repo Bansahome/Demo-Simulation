@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+artifacts/
+test-results/
+playwright-report/
+Samples/
+test-e2e-*/
+*.demosim
+*.log
+.env
+.env.*
+!.env.example
+
+!examples/Beispiel.demosim
