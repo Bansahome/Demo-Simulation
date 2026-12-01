@@ -244,7 +244,8 @@ test('pause markers drag with the video, support cancel/keyboard edit, and delet
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down();
   await page.mouse.move(destination, box.y + box.height / 2, { steps: 8 });
   const draggedTime = Number(await marker.getAttribute('aria-valuenow'));
-  expect(draggedTime).toBeGreaterThan(20);
+  const duration = await page.locator('.preview').evaluate((video: HTMLVideoElement) => video.duration);
+  expect(draggedTime).toBeCloseTo(duration * .25, 0);
   await expect.poll(() => page.locator('.preview').evaluate((video: HTMLVideoElement) => video.currentTime)).toBeCloseTo(draggedTime, 2);
   await page.mouse.up();
   await marker.focus(); await page.keyboard.press('ArrowRight');
