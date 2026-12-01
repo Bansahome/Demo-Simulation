@@ -346,6 +346,7 @@ export function App() {
         <button className="primary" disabled={busy || !project || !dirty} onClick={() => void run(async () => { await save(); })} title="Ctrl+S">Save</button>
         <button disabled={busy || !project} onClick={() => void run(async () => { await save(true); })} title="Ctrl+Shift+S">Save as...</button>
         <button className="danger delete-project" disabled={busy || !project} onClick={() => void deleteProject()}>Delete project</button>
+        <button aria-label="Help" aria-expanded={help} onClick={() => setHelp(!help)}>?</button>
         <select aria-label="Color theme" title="Color theme" value={theme} onChange={event => {
           const value = event.currentTarget.value;
           localStorage.setItem('demo-simulation-theme', value);
@@ -355,7 +356,6 @@ export function App() {
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <button aria-label="Help" aria-expanded={help} onClick={() => setHelp(!help)}>?</button>
       </nav>
     </header>
     {(error || (busy && showProgress) || progress) && <div className="notifications">
